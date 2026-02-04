@@ -1,0 +1,60 @@
+'use client'
+
+import Link from 'next/link'
+import courseData from '../data/music_courses.json'
+import { BackgroundGradient } from "./ui/background-gradient";
+
+import { div, p } from 'motion/react-client'
+
+function FeaturedCourses() {
+
+    interface Course{
+        id: number,
+        title: string,
+        slug: string,
+        description: string,
+        price: number,
+        instructor: string,
+        isFeatured: boolean
+    }
+ 
+    const featuredCourses= courseData.courses.filter((course:Course)=>course.isFeatured)
+
+  return (
+     <div className='py-12 bg-gray-300 dark:bg-gray-900'>
+
+     <div className='text-center'>
+        <h2 className='text-base text-teal-700 dark:text-teal-600 font-semibold tracking-wide '>FEATURED COURSES</h2>
+        <p className='mt-2 text-3xl sm:text-4xl font-extrabold leading-8 tracking-tight text-[#222] dark:text-white'>Learn from the Best</p>
+     </div>
+     
+     <div className='mt-10'>
+         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 justify-center'>{featuredCourses.map((course:Course)=>(
+            
+            <div key={course.id} className='flex justify-center '> 
+            <BackgroundGradient className="rounded-[22px] max-w-sm h-full overflow-hidden p-4 sm:p-10 bg-white dark:bg-zinc-900">
+
+        <div className='flex flex-col p-4 sm:p-6 items-center text-center flex-grow h-full'>
+            <p className='text-lg sm:text-xl text-black mt-4 mb-2 dark:text-neutral-200'>{course.title}</p>
+            <p className='text-sm text-neutral-600 dark:text-neutral-400 flex-grow'>{course.description}</p>
+            <Link href={`/courses/${course.slug}`} className='mt-6 px-2 py-1 rounded border border-neutral-900 text-neutral-700 bg-white hover:bg-gray-500 hover:text-white transition duration-200 '>Learn More</Link>
+        </div>
+
+            </BackgroundGradient>
+
+
+         </div>
+            
+         ))}</div>
+     </div>
+     <div className='mt-20 text-center'>
+        <Link href={'/courses'} className='px-4 py-3 rounded border border-neutral-600 text-neutral-700 bg-white hover:bg-gray-500 hover:text-white transition duration-200 '>
+        View all Courses
+        </Link>
+     </div>
+
+     </div>
+  )
+}
+
+export default FeaturedCourses
